@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
-COPY app.py pipeline.py source.py index.html rank.py test_rank.py ./
+COPY app.py pipeline.py source.py index.html rank.py test_rank.py pytest.ini ./
 # Leave code root-owned. The pipeline needs only its cache and report.
 RUN useradd --create-home --user-group analyst \
     && install -d -m 0700 -o analyst -g analyst /app/.cache \

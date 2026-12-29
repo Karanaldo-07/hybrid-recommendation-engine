@@ -77,7 +77,7 @@ Use GET `/options` for training IDs and genres. POST `/recommend` accepts `{"use
 
 ## Validation and scope
 
-Local pytest run — 7 passed, 1 warning in 4.26s. Edge was used to exercise the local interface. Hosted checks run separately. Small returning cohort, historical rating timestamps and incomplete exposure labels. Training contains 244 films without any likes. New films are outside the benchmark. Unrated items may still be relevant. These offline scores cannot establish commercial impact.
+Local pytest run — 7 passed with warnings treated as errors. Edge was used to exercise the local interface. Hosted checks run separately. Small returning cohort, historical rating timestamps and incomplete exposure labels. Training contains 244 films without any likes. New films are outside the benchmark. Unrated items may still be relevant. These offline scores cannot establish commercial impact.
 
 **Next experiment** — Run rolling cutoffs with separate validation for blend weights and evaluate a diversity reranker on untouched test windows.
 
