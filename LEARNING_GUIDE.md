@@ -68,7 +68,7 @@ uv venv --python 3.12 --seed
 .\.venv\Scripts\python -m uvicorn app:app --port 8000
 ```
 
-Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. Docker was unavailable for local verification.
+Install uv first or use `python -m venv .venv` with Python 3.12 instead of line one. On Linux use `python3.12 -m venv .venv` and `.venv/bin/python`. Open [the dashboard](http://127.0.0.1:8000) and [interactive API docs](http://127.0.0.1:8000/docs). Stop with Ctrl+C. The report is included for quick viewing. Run the pipeline before testing all features. Rebuild from the repository root. Restart the server after rebuilding. Only load artifacts generated locally. A Dockerfile is supplied for optional container builds. The image downloads and trains at startup. The container workflow starts from an empty cache and checks the trained service over HTTP. See the README for the smoke test.
 
 Choose a viewer, optionally add one favorite or filter by genre, then click **Find films**. Expand **Top signal** for a score breakdown. The screen displays five picks and a fixed top-ten benchmark. Hiding titles makes a compact demonstration. Scores are relative ranking signals, not probabilities.
 

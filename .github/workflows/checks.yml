@@ -17,11 +17,50 @@ jobs:
 
   container:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t portfolio-test .
-      - name: Check the runtime user can write model and report files
-        run: docker run --rm --network none portfolio-test sh -ec 'test "$(id -u)" != 0 && test -w report.json && mkdir .cache'
-      - name: Exercise the packaged API and offline tests
-        run: docker run --rm --network none portfolio-test python -m pytest -q
+      - name: Build and check a clean non-root runtime
+        run: |
+          docker build -t movies-demo .
+          docker run --rm --network none movies-demo sh -ec '
+            id
+            test "$(id -un)" = analyst
+            test "$(id -u)" != 0
+            test ! -w /app
+            test ! -w pipeline.py
+            test -w report.json
+            test ! -s report.json
+            test -w .cache
+            test -z "$(ls -A .cache)"
+          '
+      - name: Download, train and verify live HTTP responses
+        run: |
+          docker run -d --name scoring -p 127.0.0.1:8000:8000 movies-demo
+          python3 smoke.py &
+          probe=$!
+          while kill -0 "$probe" 2>/dev/null; do
+            if [ "$(docker inspect -f '{{.State.Running}}' scoring)" != true ]; then
+              kill "$probe" || true
+              exit 1
+            fi
+            sleep 3
+          done
+          wait "$probe"
+      - name: Verify generated artifacts and run the complete test suite
+        run: |
+          docker exec scoring sh -ec '
+            test -s report.json
+            test "$(stat -c %u report.json)" = "$(id -u)"
+            test -s .cache/source
+            python -c "from source import check, DATA; check(DATA)"
+            echo "MovieLens archive checksum verified"
+            test -s .cache/model.joblib
+            test "$(stat -c %u .cache/model.joblib)" = "$(id -u)"
+            stat -c "%U %s %n" report.json .cache/model.joblib
+            python -m pytest -q -p no:cacheprovider
+          '
+      - if: failure()
+        run: docker logs --tail 60 scoring
+      - if: always()
+        run: docker rm -f scoring
