@@ -1,4 +1,4 @@
-# Hybrid movie recommendation engine
+# Personalized Movie Ranking and Recommendation Diversity
 
 Which unseen films should a viewer explore first? Compare six ranking strategies, adjust preferences and inspect the contribution of each signal to each recommendation.
 
@@ -88,4 +88,6 @@ Local pytest run — 7 passed, 1 warning in 4.26s. Edge was used to exercise the
 
 [Learning path](LEARNING_GUIDE.md) · [Interview practice](INTERVIEW_GUIDE.md) · [Résumé notes](RESUME_GUIDE.md)
 
-[Karan Sampat Bise](https://github.com/Karanaldo-07) · AI-assisted portfolio project · [MIT code license](LICENSE)
+[Karan Sampat Bise](https://github.com/Karanaldo-07) · [MIT code license](LICENSE)
+
+**Machine Learning Project** · Personal portfolio work. AI tools supported development and documentation.

@@ -1,8 +1,8 @@
-# Hybrid movie recommendation engine
+# Personalized Movie Ranking and Recommendation Diversity
 
 Which unseen films should a viewer explore first? Compare six ranking strategies, adjust preferences and inspect the contribution of each signal to each recommendation.
 
-List under personal projects. This is AI-assisted work. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
+List under personal projects. Use these bullets after reproducing the results and checking that you can explain the code. No employment or production deployment is implied.
 
 - Built a hybrid recommender from 100,000 MovieLens ratings with sparse user and item collaborative filtering and 32-dimensional SVD embeddings.
 - Benchmarked six rankers on a chronological split, measuring NDCG@10 of 0.171 for the hybrid and 0.157 for popularity across 93 returning viewers.

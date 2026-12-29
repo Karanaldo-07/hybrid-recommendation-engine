@@ -1,4 +1,4 @@
-# Hybrid movie recommendation engine · interview practice
+# Interview guide · Personalized Movie Ranking and Recommendation Diversity
 
 ## 30 seconds
 

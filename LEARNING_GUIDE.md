@@ -1,4 +1,4 @@
-# Learn Hybrid movie recommendation engine
+# Learning guide · Personalized Movie Ranking and Recommendation Diversity
 
 Start with Python functions, DataFrame indexing, HTTP and basic probability. Review cosine similarity, sparse matrices, matrix factorization, ranking metrics, pytest. Keep a copy of the baseline report before experimenting.
 
