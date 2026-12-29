@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The screening room</title>
+    <script src="/plotly.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f5f8;
+        color: #192028;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header {
+        color: white;
+        background: #192028;
+      }
+      main,
+      .wrap {
+        max-width: 1280px;
+        margin: auto;
+        padding: 22px 4%;
+      }
+      .line,
+      nav,
+      .controls,
+      .kpis,
+      .charts {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .line {
+        justify-content: space-between;
+      }
+      .stamp,
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 650;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+      .stamp {
+        opacity: 0.8;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 42px);
+        letter-spacing: -1.2px;
+        margin: 13px 0 5px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+      nav {
+        gap: 24px;
+      }
+      a,
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      nav button {
+        padding: 9px 0;
+        border: none;
+        background: none;
+        color: #ccd4df;
+        border-bottom: 3px solid transparent;
+      }
+      nav .active {
+        color: white;
+        border-bottom-color: white;
+      }
+      header .wrap {
+        padding-bottom: 0;
+      }
+      a {
+        color: white;
+        font-size: 13px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        background: white;
+        border: 1px solid #c3ccd6;
+        border-radius: 6px;
+        padding: 9px 12px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 140px;
+      }
+      input[type="range"] {
+        width: 250px;
+        accent-color: #fdcb78;
+      }
+      input[type="number"] {
+        width: 150px;
+      }
+      .controls {
+        margin-bottom: 18px;
+        align-items: end;
+      }
+      .card,
+      .kpi,
+      article {
+        background: white;
+        border: 1px solid #dce2ea;
+        border-radius: 12px;
+        padding: 18px;
+        min-width: 0;
+      }
+      .kpi {
+        flex: 1 1 155px;
+        border-top: 3px solid #fdcb78;
+      }
+      .kpi b {
+        display: block;
+        font-size: 29px;
+        letter-spacing: -0.7px;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      small {
+        color: #536277;
+        font-size: 13px;
+      }
+      .charts {
+        align-items: stretch;
+        margin: 16px 0;
+      }
+      .card {
+        flex: 1 1 365px;
+      }
+      .plot {
+        height: 267px;
+      }
+      article {
+        overflow: auto;
+        margin: 16px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 9px 12px;
+        border-bottom: 1px solid #e5eaf0;
+      }
+      th {
+        background: #f3f6fa;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      .note {
+        border-left: 4px solid #fdcb78;
+        padding: 10px 15px;
+        margin: 16px 0;
+        background: #fff;
+      }
+      button.go {
+        background: #fdcb78;
+        color: white;
+        border: none;
+      }
+      output {
+        display: block;
+        padding-top: 12px;
+        white-space: pre-wrap;
+      }
+      .error {
+        color: #992e20;
+      }
+      summary {
+        cursor: pointer;
+      }
+      footer {
+        padding: 12px 0 32px;
+      }
+      nav button {
+        border-radius: 0;
+      }
+      button:focus-visible {
+        outline: 3px solid #e2a044;
+      }
+
+      body {
+        background: #10151c;
+        color: #f7f4ed;
+      }
+      header {
+        background: #191f2a;
+        border-bottom: 1px solid #39414d;
+      }
+      header .wrap {
+        padding-bottom: 22px;
+      }
+      .eyebrow,
+      .num,
+      .badge,
+      a {
+        color: #fdcb78;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+        font-size: clamp(33px, 5vw, 52px);
+        margin: 3px 0;
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 32px;
+      }
+      button.go {
+        color: #192028;
+      }
+      button,
+      input,
+      select {
+        background: #202936;
+        border: 1px solid #414c5c;
+      }
+      small,
+      .muted,
+      label,
+      footer {
+        color: #aec0d0;
+      }
+      label {
+        flex: 1;
+      }
+      select {
+        min-width: 0;
+        width: 100%;
+      }
+      .controls {
+        border-bottom: 1px solid #3b4553;
+        padding-bottom: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr auto;
+      }
+      .pick {
+        display: grid;
+        grid-template-columns: 40px 1fr 80px;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #323b48;
+        padding: 16px 0;
+      }
+      .num {
+        font: italic 24px Georgia;
+      }
+      .title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .score {
+        text-align: right;
+        font-size: 19px;
+        font-variant-numeric: tabular-nums;
+      }
+      .strip {
+        display: flex;
+        height: 5px;
+        gap: 1px;
+        margin: 9px 0 5px;
+        overflow: hidden;
+      }
+      details {
+        margin-top: 5px;
+        color: #a9c4d7;
+        font-size: 13px;
+      }
+      aside,
+      article {
+        background: #19212c;
+        border: 1px solid #323c48;
+        padding: 20px;
+        border-radius: 10px;
+        align-self: start;
+        min-width: 0;
+      }
+      aside p {
+        font-size: 14px;
+        color: #c7d1de;
+      }
+      aside b {
+        color: #78cab7;
+      }
+      .error {
+        color: #ff9083;
+      }
+      th {
+        background: #243142;
+      }
+      th,
+      td {
+        border-color: #334150;
+      }
+      .plot {
+        height: 252px;
+      }
+      footer {
+        font-size: 13px;
+      }
+      section {
+        min-width: 0;
+      }
+      .badge {
+        font-size: 13px;
+      }
+      button {
+        font-size: 14px;
+      }
+      .legend {
+        font-size: 12px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 830px) {
+        .deck {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .pick {
+          grid-template-columns: 28px 1fr 50px;
+        }
+        .stamp {
+          display: none;
+        }
+        .title {
+          font-size: 16px;
+        }
+        label {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="line">
+          <span class="eyebrow"
+            >◉ &nbsp; MovieLens 100K &nbsp; / &nbsp; Ranking lab</span
+          ><a href="/report" download="evaluation.json">Download benchmark ↓</a>
+        </div>
+        <div class="line">
+          <h1>The screening room</h1>
+          <span class="stamp">Historical research demo</span>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="view">Loading evaluation…</div>
+      <footer>
+        GroupLens · MovieLens 100K · Rankings use ratings before March 7, 1998
+        at 02:21:09 UTC. Scores show model strength on a relative scale.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        view = $("view"),
+        ink = "#192028",
+        a = "#fdcb78",
+        b = "#78cab7",
+        fmt = (x) => x.toLocaleString("en-US", { maximumFractionDigits: 2 }),
+        pct = (x) => (100 * x).toFixed(1) + "%",
+        esc = (x) =>
+          String(x)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+      const cards = (rows) =>
+        '<div class="kpis">' +
+        rows
+          .map(
+            ([name, value, hint]) =>
+              '<div class="kpi"><span class="muted">' +
+              name +
+              "</span><b>" +
+              value +
+              "</b><small>" +
+              hint +
+              "</small></div>",
+          )
+          .join("") +
+        "</div>";
+      function charts(x, y) {
+        return (
+          '<div class="charts">' +
+          [x, y]
+            .map(
+              (z, i) =>
+                '<div class="card"><h2>' +
+                z +
+                '</h2><div class="plot" id="p' +
+                i +
+                '"></div></div>',
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function table(title, cols, rows) {
+        return (
+          "<article><h2>" +
+          title +
+          "</h2><table><thead><tr>" +
+          cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" +
+                r.map((v) => "<td>" + esc(v) + "</td>").join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table></article>"
+        );
+      }
+      function plot(i, data, more = {}) {
+        Plotly.react(
+          "p" + i,
+          data,
+          {
+            font: { family: "Segoe UI, Arial", color: ink },
+            margin: { l: 52, r: 22, t: 10, b: 50 },
+            colorway: [a, b, "#64748b", "#a58134"],
+            legend: { orientation: "h", y: -0.22 },
+            yaxis: { gridcolor: "#e5eaf0", rangemode: "tozero" },
+            ...more,
+          },
+          { displayModeBar: false, responsive: true },
+        );
+      }
+      function series(name, x, y, type = "bar") {
+        return { name, x, y, type, mode: "lines+markers", marker: { size: 5 } };
+      }
+
+      async function apiCall(url, data) {
+        const r = await fetch(
+          url,
+          data
+            ? {
+                method: "POST",
+                headers:
+                  data instanceof FormData
+                    ? {}
+                    : { "Content-Type": "application/json" },
+                body: data instanceof FormData ? data : JSON.stringify(data),
+              }
+            : {},
+        );
+        if (!r.ok) {
+          let e = await r.json().catch(() => ({}));
+          throw Error(
+            typeof e.detail === "string"
+              ? e.detail
+              : "Check your input fields.",
+          );
+        }
+        return r.json();
+      }
+      async function action(id, fn) {
+        const el = $(id);
+        el.innerHTML = "Working…";
+        try {
+          await fn(el);
+        } catch (e) {
+          el.innerHTML = '<span class="error">' + esc(e.message) + "</span>";
+        }
+      }
+      let d;
+      const palette = {
+        Popularity: a,
+        Genres: "#f88f88",
+        "User CF": "#92b7fb",
+        "Item CF": "#bf9af5",
+        SVD: b,
+      };
+      let masked = false;
+      function render() {
+        const h = d.warm.Hybrid,
+          p = d.warm.Popularity;
+        view.innerHTML =
+          '<form id="choices" class="controls"><label>Viewer<select id="viewer"><option value="0">New viewer</option></select></label><label>Genre<select id="genre"><option value="">All genres</option></select></label><label>Add a favorite<select id="seed"><option value="">No extra favorite</option></select></label><button type="submit" class="go">Find films →</button></form><div class="deck"><section><div class="line"><h2>Up next</h2><button id="mask">Hide titles</button></div><div id="picks"></div></section><aside><span class="eyebrow">Backtest &nbsp; / &nbsp; ' +
+          h.n +
+          ' returning viewers</span><h2>Ranking quality at 10</h2><div class="plot" id="p0"></div><p>The hybrid ranked relevant titles higher on average. It reached <b>' +
+          pct(h.coverage) +
+          "</b> of the catalog against <b>" +
+          pct(p.coverage) +
+          "</b> for popularity.</p><p>Genre diversity fell from " +
+          p.diversity.toFixed(3) +
+          " to " +
+          h.diversity.toFixed(3) +
+          ". For <b>" +
+          pct(h.miss) +
+          "</b> of returning viewers the hybrid missed every future favorite in its first ten picks.</p><hr><p><b>" +
+          fmt(d.train) +
+          "</b> past ratings · <b>" +
+          fmt(d.movies) +
+          "</b> eligible films</p><small>For " +
+          d.cold.Popularity.n +
+          " first-time viewers without seeds, popularity alone reached " +
+          d.cold.Popularity.ndcg.toFixed(3) +
+          " NDCG#fdcb780. This group has a different rating history.</small></aside></div>" +
+          table(
+            "Returning viewers · fixed benchmark",
+            [
+              "Ranker",
+              "Precision",
+              "Recall",
+              "NDCG",
+              "Coverage",
+              "Genre diversity",
+              "Zero hits",
+            ],
+            Object.entries(d.warm).map(([k, v]) => [
+              k,
+              ...[
+                "precision",
+                "recall",
+                "ndcg",
+                "coverage",
+                "diversity",
+                "miss",
+              ].map((t) => v[t].toFixed(3)),
+            ]),
+          );
+        const names = Object.keys(d.warm),
+          values = names.map((n) => d.warm[n].ndcg);
+        plot(
+          0,
+          [
+            {
+              x: values,
+              y: names,
+              orientation: "h",
+              type: "bar",
+              text: values.map((x) => x.toFixed(3)),
+              textposition: "outside",
+              cliponaxis: false,
+              marker: {
+                color: names.map((n) =>
+                  n === "Hybrid" ? b : n === "Popularity" ? a : "#718da9",
+                ),
+              },
+            },
+          ],
+          {
+            paper_bgcolor: "transparent",
+            plot_bgcolor: "transparent",
+            font: { color: "#e0e6ef" },
+            margin: { l: 74, r: 0, t: 4, b: 55 },
+            xaxis: {
+              range: [0, 0.24],
+              gridcolor: "#364354",
+              title: { text: "NDCG#fdcb780", standoff: 8, font: { size: 11 } },
+            },
+            yaxis: { autorange: "reversed" },
+          },
+        );
+        $("choices").onsubmit = (e) => {
+          e.preventDefault();
+          refresh();
+        };
+        $("mask").onclick = () => {
+          masked = !masked;
+          $("mask").textContent = masked ? "Show titles" : "Hide titles";
+          refresh();
+        };
+        action("picks", async (el) => {
+          const cfg = await apiCall("/options");
+          for (const user of cfg.users)
+            $("viewer").add(new Option("Viewer " + user, user));
+          for (const g of cfg.genres) $("genre").add(new Option(g, g));
+          for (const [id, title] of cfg.films)
+            $("seed").add(new Option(title, id));
+          $("viewer").value = cfg.users[0];
+          await refresh();
+        });
+      }
+      async function refresh() {
+        return action("picks", async (el) => {
+          const response = await apiCall("/recommend", {
+            user: +$("viewer").value,
+            genre: $("genre").value || null,
+            favorites: $("seed").value ? [+$("seed").value] : [],
+            k: 5,
+          });
+          el.innerHTML =
+            '<div class="badge">' +
+            (response.strategy === "popular"
+              ? "Popular favorites · add a film for personalization"
+              : "Hybrid ranking · weighted contributions") +
+            '</div><div class="legend">' +
+            Object.entries(palette)
+              .map(
+                ([n, c]) => '<span style="color:' + c + '">● ' + n + "</span>",
+              )
+              .join("") +
+            "</div>" +
+            (response.results.length
+              ? response.results
+                  .map((f, i) => {
+                    const parts = Object.entries(f.contributions);
+                    return (
+                      '<div class="pick"><span class="num">0' +
+                      (i + 1) +
+                      '</span><div><div class="title">' +
+                      (masked ? "Film #" + f.id : esc(f.title)) +
+                      "</div><small>" +
+                      esc(f.genres.join(" · ")) +
+                      '</small><div class="strip">' +
+                      parts
+                        .map(
+                          ([name, val]) =>
+                            '<span style="background:' +
+                            palette[name] +
+                            ";width:" +
+                            pct(val) +
+                            '"></span>',
+                        )
+                        .join("") +
+                      "</div><details><summary>Top signal · " +
+                      esc(f.driver) +
+                      "</summary>" +
+                      parts
+                        .map(([name, val]) => esc(name) + " " + val.toFixed(3))
+                        .join(" / ") +
+                      '</details></div><div class="score">' +
+                      f.score.toFixed(3) +
+                      "<br><small>score</small></div></div>"
+                    );
+                  })
+                  .join("")
+              : "<p>No unseen matches. Try a different genre.</p>");
+        });
+      }
+
+      apiCall("/report")
+        .then((x) => {
+          d = x;
+          render();
+          $("view").insertAdjacentHTML(
+            "beforeend",
+            '<span id="ready" style="display:block;width:1px;height:1px"></span>',
+          );
+        })
+        .catch((e) => {
+          $("view").textContent = e.message;
+        });
+    </script>
+  </body>
+</html>
